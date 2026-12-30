@@ -1,13 +1,13 @@
-# TerraBillion Homebrew tap
+# Homebrew tap for ryp
 
 | Formula | What it installs |
 |---|---|
-| `ryp` | [TerraBillion RYP](https://github.com/SHi-ON/ryp), a command-line tool for file encryption |
+| `ryp` | [ryp](https://github.com/Aureuma/ryp), a command-line tool for file encryption |
 
 ## Install
 
 ```sh
-brew install shi-on/terrabillion/ryp
+brew install aureuma/ryp/ryp
 ```
 
 It installs the prebuilt binary from the GitHub Release for macOS or Linux, on ARM or x86-64.
@@ -25,7 +25,7 @@ push. Then check the published formula:
 
 ```sh
 brew update
-brew audit --strict --online shi-on/terrabillion/ryp
-brew upgrade ryp || brew install shi-on/terrabillion/ryp
-brew test shi-on/terrabillion/ryp
+brew audit --strict --online aureuma/ryp/ryp
+brew upgrade ryp || brew install aureuma/ryp/ryp
+brew test aureuma/ryp/ryp
 ```

@@ -7,7 +7,7 @@ require "open-uri"
 version = ARGV.fetch(0)
 abort "expected a bare version such as 0.9.0" unless version.match?(/\A\d+\.\d+\.\d+\z/)
 
-url = "https://github.com/SHi-ON/ryp/releases/download/v#{version}/checksums.txt"
+url = "https://github.com/Aureuma/ryp/releases/download/v#{version}/checksums.txt"
 sums = URI.parse(url).open.read.lines.to_h { |line| line.split.reverse }
 
 path = File.expand_path("../Formula/ryp.rb", __dir__)
