@@ -27,10 +27,12 @@ How to use it: [ryp's README](https://github.com/Aureuma/ryp#usage).
 - macOS: Apple silicon (`arm64`), Intel (`amd64`)
 - Linux: `arm64`, `amd64`
 
-## Update the formula for a new release
+## Updates
 
-1. Publish the release in [Aureuma/ryp](https://github.com/Aureuma/ryp/releases).
-2. In a clone of this repository, point the formula to it:
+The release workflow of [Aureuma/ryp](https://github.com/Aureuma/ryp) points the formula to each new
+release. If that ever fails, do it by hand:
+
+1. In a clone of this repository, run:
 
    ```sh
    brew ruby -- scripts/update.rb X.Y.Z
@@ -38,9 +40,10 @@ How to use it: [ryp's README](https://github.com/Aureuma/ryp#usage).
    ```
 
    The script takes the checksums from
-   `https://github.com/Aureuma/ryp/releases/download/vX.Y.Z/checksums.txt`.
-3. Raise [`VERSION`](VERSION), the version of this tap, then commit and push.
-4. Check the published formula:
+   `https://github.com/Aureuma/ryp/releases/download/vX.Y.Z/checksums.txt`, and raises
+   [`VERSION`](VERSION), the version of this tap.
+2. Commit and push.
+3. Check the published formula:
 
    ```sh
    brew update

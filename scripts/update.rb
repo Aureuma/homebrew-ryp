@@ -1,4 +1,4 @@
-# typed: true
+# typed: strict
 # frozen_string_literal: true
 
 # Points Formula/ryp.rb at a published release: brew ruby -- scripts/update.rb X.Y.Z
@@ -18,5 +18,12 @@ formula.gsub!(%r{/v\d+\.\d+\.\d+/ryp_\d+\.\d+\.\d+_}, "/v#{version}/ryp_#{versio
   abort "bad checksum for #{platform}" unless sum.match?(/\A\h{64}\z/)
   formula.sub!(/(_#{platform}\.tar\.gz"\n\s+sha256 ")\h{64}/, "\\1#{sum}") || abort("no stanza for #{platform}")
 end
+if formula == File.read(path)
+  puts "Formula/ryp.rb already installs #{version}"
+  exit
+end
 File.write(path, formula)
+
+tap_version = File.expand_path("../VERSION", __dir__)
+File.write(tap_version, File.read(tap_version).sub(/\d+$/) { |patch| (patch.to_i + 1).to_s })
 puts "Formula/ryp.rb now installs #{version}"
