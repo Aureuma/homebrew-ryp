@@ -5,23 +5,23 @@ class Ryp < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/Aureuma/ryp/releases/download/v0.10.0/ryp_0.10.0_darwin_arm64.tar.gz"
-      sha256 "4eac1c7ab0da9e57a3ddcfc4da44e5a9bbf5f39c6a480964e2ccfe64c15024fd"
+      url "https://github.com/Aureuma/ryp/releases/download/v0.10.1/ryp_0.10.1_darwin_arm64.tar.gz"
+      sha256 "6b8a6427fbd92ea9230584a7ea012fc76521f258d4f3911ee0a473bfc53dd46c"
     end
     on_intel do
-      url "https://github.com/Aureuma/ryp/releases/download/v0.10.0/ryp_0.10.0_darwin_amd64.tar.gz"
-      sha256 "a2e33ba2595482b31bf6612ca39340e820bbc1f5cd674fb11cb2fcf0d39facdf"
+      url "https://github.com/Aureuma/ryp/releases/download/v0.10.1/ryp_0.10.1_darwin_amd64.tar.gz"
+      sha256 "c2b9006393d8f10e298e0b6b5c1501f90a12e1bb4d5083f1fc881bc5222e8a7c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Aureuma/ryp/releases/download/v0.10.0/ryp_0.10.0_linux_arm64.tar.gz"
-      sha256 "69f75bf4e97fbf425610d7721b41de22b90a7c534479e3efdeffee27b47ecefe"
+      url "https://github.com/Aureuma/ryp/releases/download/v0.10.1/ryp_0.10.1_linux_arm64.tar.gz"
+      sha256 "e8498e15548e17f47add70981439221ddd24328ca4258139463e00afc3787f46"
     end
     on_intel do
-      url "https://github.com/Aureuma/ryp/releases/download/v0.10.0/ryp_0.10.0_linux_amd64.tar.gz"
-      sha256 "9e0875e01a5833ded0bad2af824777d0d809451619806ba24e2dd84603773246"
+      url "https://github.com/Aureuma/ryp/releases/download/v0.10.1/ryp_0.10.1_linux_amd64.tar.gz"
+      sha256 "d9362f37f79a1404566b128dcaa6912545a0201e293a10f8886d5efb737f1fb9"
     end
   end
 
