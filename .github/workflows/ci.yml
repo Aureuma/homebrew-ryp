@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formula:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    env:
+      # An update would replace the commit under test with main.
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: ruby -c scripts/update.rb
+      - name: Use this checkout as the tap
+        run: |
+          tap="$(brew --repository)/Library/Taps/aureuma/homebrew-ryp"
+          mkdir -p "$(dirname "$tap")"
+          cp -R . "$tap"
+          brew trust --tap aureuma/ryp
+      # VERSION is the version of the tap, so it differs from the version of ryp.
+      - name: Check the versions
+        run: |
+          tap=$(cat VERSION)
+          [[ $tap =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::VERSION is not MAJOR.MINOR.PATCH"; exit 1; }
+          before=$(git show HEAD^:VERSION)
+          if ! git diff --quiet HEAD^ -- Formula; then
+            [ "$tap" != "$before" ] || { echo "::error::The formula changed, so VERSION must change"; exit 1; }
+          fi
+          [ "$(printf '%s\n' "$before" "$tap" | sort -V | tail -n 1)" = "$tap" ] ||
+            { echo "::error::VERSION is lower than $before"; exit 1; }
+          ryp=$(brew info --json=v2 aureuma/ryp/ryp | jq -er '.formulae[0].versions.stable')
+          [ "$(grep -c "/v$ryp/ryp_${ryp}_" Formula/ryp.rb)" -eq 4 ] ||
+            { echo "::error::The four addresses in the formula are not all for $ryp"; exit 1; }
+          echo "tap $tap installs ryp $ryp"
+          # The script changes nothing if all four checksums are those of the release.
+          ruby scripts/update.rb "$ryp"
+          git diff --exit-code
+      - run: brew style aureuma/ryp
+      - run: brew audit --strict --online aureuma/ryp/ryp
+      - run: brew install aureuma/ryp/ryp
+      - run: brew test aureuma/ryp/ryp
