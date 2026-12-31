@@ -52,6 +52,11 @@ release. If that ever fails, do it by hand:
    brew test aureuma/ryp/ryp
    ```
 
+## Checks
+
+[`ci.yml`](.github/workflows/ci.yml) checks every change: the versions, the checksums, `brew style`,
+`brew audit`, an installation and `brew test`. It also runs after each automatic update. It has read access only.
+
 ## License
 
 [MIT](LICENSE)
