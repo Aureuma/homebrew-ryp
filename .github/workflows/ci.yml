@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # `update-formula` calls this for the commit that it pushed.
+  workflow_call:
+    inputs:
+      commit:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -23,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Empty except for a call, which means the commit of the event.
+          ref: ${{ inputs.commit }}
           fetch-depth: 0
           persist-credentials: false
       - run: ruby -c scripts/update.rb

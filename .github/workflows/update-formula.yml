@@ -1,0 +1,49 @@
+name: update-formula
+
+# Points the formula to the latest release of ryp. Every hour, because a release in another repository can
+# start this only with a secret. This needs none: the token of the workflow may write to this repository.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-formula-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.update.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: update
+        run: |
+          tag=$(gh api repos/Aureuma/ryp/releases/latest --jq .tag_name)
+          version=${tag#v}
+          ruby scripts/update.rb "$version"
+          if git diff --quiet; then exit 0; fi
+          git diff
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "ryp $version" -- Formula/ryp.rb VERSION
+          git push
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # GitHub starts no workflow for a push with the token above. So this cannot start itself, but `ci` must be
+  # called.
+  check:
+    needs: update
+    if: needs.update.outputs.commit
+    uses: ./.github/workflows/ci.yml
+    with:
+      commit: ${{ needs.update.outputs.commit }}

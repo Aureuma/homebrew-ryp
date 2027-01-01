@@ -29,8 +29,20 @@ How to use it: [ryp's README](https://github.com/Aureuma/ryp#usage).
 
 ## Updates
 
-The release workflow of [Aureuma/ryp](https://github.com/Aureuma/ryp) points the formula to each new
-release. If that ever fails, do it by hand:
+[`update-formula.yml`](.github/workflows/update-formula.yml) looks every hour for the latest release of
+[Aureuma/ryp](https://github.com/Aureuma/ryp), and points the formula to it. If nothing is new, it changes
+nothing.
+
+A new release therefore arrives here within about an hour, not at once. In return, there is no secret to
+create or to renew: the token that GitHub gives to a workflow can write to the repository of that workflow.
+
+- To update at once: `gh workflow run update-formula -R Aureuma/homebrew-ryp`.
+- GitHub can start scheduled runs late, and turns them off after 60 days without activity in this repository.
+  To turn them on again: `gh workflow enable update-formula -R Aureuma/homebrew-ryp`.
+- The formula always follows the release that GitHub marks as latest. To go back to an older version, mark
+  that one: `gh release edit vX.Y.Z --latest -R Aureuma/ryp`. Otherwise the next run undoes the change.
+
+If the workflow fails, update by hand:
 
 1. In a clone of this repository, run:
 
@@ -55,7 +67,8 @@ release. If that ever fails, do it by hand:
 ## Checks
 
 [`ci.yml`](.github/workflows/ci.yml) checks every change: the versions, the checksums, `brew style`,
-`brew audit`, an installation and `brew test`. It also runs after each automatic update. It has read access only.
+`brew audit`, an installation and `brew test`. `update-formula` runs it after each update. It has read access
+only.
 
 ## License
 
