@@ -1,7 +1,8 @@
 name: update-formula
 
-# Points the formula to the latest release of ryp. Every hour, because a release in another repository can
-# start this only with a secret. This needs none: the token of the workflow may write to this repository.
+# Points the formula to the latest release of ryp. By hand or by a schedule, because a release in another
+# repository can start this only with a secret. This needs none: the token of the workflow may write to this
+# repository. GitHub often starts an hourly schedule only every 5 to 8 hours.
 on:
   schedule:
     - cron: '23 * * * *'

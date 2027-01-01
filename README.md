@@ -29,16 +29,20 @@ How to use it: [ryp's README](https://github.com/Aureuma/ryp#usage).
 
 ## Updates
 
-[`update-formula.yml`](.github/workflows/update-formula.yml) looks every hour for the latest release of
+[`update-formula.yml`](.github/workflows/update-formula.yml) looks for the latest release of
 [Aureuma/ryp](https://github.com/Aureuma/ryp), and points the formula to it. If nothing is new, it changes
-nothing.
+nothing. Start it after a release:
 
-A new release therefore arrives here within about an hour, not at once. In return, there is no secret to
-create or to renew: the token that GitHub gives to a workflow can write to the repository of that workflow.
+```sh
+gh workflow run update-formula -R Aureuma/homebrew-ryp
+```
 
-- To update at once: `gh workflow run update-formula -R Aureuma/homebrew-ryp`.
-- GitHub can start scheduled runs late, and turns them off after 60 days without activity in this repository.
-  To turn them on again: `gh workflow enable update-formula -R Aureuma/homebrew-ryp`.
+It also runs by a schedule. In return for this delay, there is no secret to create or to renew: the token that
+GitHub gives to a workflow can write to the repository of that workflow.
+
+- The schedule is set to every hour, but GitHub often starts it only every 5 to 8 hours.
+- GitHub turns the schedule off after 60 days without activity in this repository. To turn it on again:
+  `gh workflow enable update-formula -R Aureuma/homebrew-ryp`.
 - The formula always follows the release that GitHub marks as latest. To go back to an older version, mark
   that one: `gh release edit vX.Y.Z --latest -R Aureuma/ryp`. Otherwise the next run undoes the change.
 
